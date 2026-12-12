@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><body style="font-family:Arial; background:#FFF3E0; text-align:center; padding:30px;">
+<h1>🎫 Book Your Token</h1>
+<p>Book From Class, Pick Up At Cafe - No Queue!</p>
+<form method="POST" style="background:white; padding:20px; border-radius:15px; max-width:400px; margin:auto;">
+<label>Your Name:</label><br><input name="name" required style="padding:10px; width:90%; margin:10px;"><br>
+<label>Select Item:</label><br>
+<select name="item" style="padding:10px; width:95%; margin:10px;">
+{% for m in menu %}<option>{{ m.item }} - Rs.{{ m.price }}</option>{% endfor %}
+</select><br>
+<label>Cafe:</label><br>
+<select name="cafe" style="padding:10px; width:95%; margin:10px;"><option>Anna Cafe</option><option>Amma Mess</option></select><br>
+<label>Pickup Time:</label><br><input name="time" type="time" required style="padding:10px; width:90%; margin:10px;"><br>
+<label>Payment Method:</label><br>
+<select name="payment" style="padding:10px; width:95%; margin:10px;"><option>GPay - Paid</option><option>PhonePe - Paid</option><option>Cash on Pickup</option></select><br>
+<button style="background:#E65100; color:white; padding:12px 25px; border:none; border-radius:20px; font-size:16px;">Confirm & Get Token ✅</button>
+</form>
+<br><a href="/">Back to Dashboard</a>
+</body></html>
