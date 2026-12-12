@@ -55,4 +55,4 @@ def home():
     total_sales = sum(price_map.get(t["item"],0) for t in tokens)
     return render_template("index.html", menu=menu, tokens=tokens, fees=fees, total_tokens=total_tokens, used=used, pending_fees=pending_fees, total_sales=total_sales)
 
-@app.route("/book", methods=["GET
+@app.route("/book", methods=["GET", "POST"])
