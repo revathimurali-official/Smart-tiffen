@@ -1,19 +1,61 @@
 <!DOCTYPE html>
-<html><body style="font-family:Arial; background:#FFF3E0; text-align:center; padding:30px;">
-<h1>🎫 Book Your Token</h1>
-<p>Book From Class, Pick Up At Cafe - No Queue!</p>
-<form method="POST" style="background:white; padding:20px; border-radius:15px; max-width:400px; margin:auto;">
-<label>Your Name:</label><br><input name="name" required style="padding:10px; width:90%; margin:10px;"><br>
-<label>Select Item:</label><br>
-<select name="item" style="padding:10px; width:95%; margin:10px;">
-{% for m in menu %}<option>{{ m.item }} - Rs.{{ m.price }}</option>{% endfor %}
-</select><br>
-<label>Cafe:</label><br>
-<select name="cafe" style="padding:10px; width:95%; margin:10px;"><option>Anna Cafe</option><option>Amma Mess</option></select><br>
-<label>Pickup Time:</label><br><input name="time" type="time" required style="padding:10px; width:90%; margin:10px;"><br>
-<label>Payment Method:</label><br>
-<select name="payment" style="padding:10px; width:95%; margin:10px;"><option>GPay - Paid</option><option>PhonePe - Paid</option><option>Cash on Pickup</option></select><br>
-<button style="background:#E65100; color:white; padding:12px 25px; border:none; border-radius:20px; font-size:16px;">Confirm & Get Token ✅</button>
+<html>
+<head>
+<title>Book Token - Smart Tiffin</title>
+<style>
+body { font-family: Arial; background: #fff7ed; padding: 20px; }
+.box { max-width: 500px; margin: auto; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 0 10px #ddd; }
+h2 { text-align: center; color: #ea580c; }
+input, select { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+button { width: 100%; padding: 13px; background: #ea580c; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+.success { background: #dcfce7; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
+.token { font-size: 35px; font-weight: bold; color: #16a34a; }
+a { display: block; text-align: center; margin-top: 15px; color: #ea580c; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>Book Your Token</h2>
+
+{% if success %}
+<div class="success">
+<p>Booking Successful!</p>
+<p>Hi {{ name }}, Your Token is:</p>
+<div class="token">{{ token }}</div>
+<p>{{ item }}</p>
+<p>Please show this token at cafe!</p>
+</div>
+{% endif %}
+
+<form method="POST">
+<label>Your Name</label>
+<input type="text" name="name" placeholder="Ex: Revathi" required>
+
+<label>Select Item</label>
+<select name="item" required>
+{% for m in menu %}
+<option value="{{ m.item }}">{{ m.item }} - Rs.{{ m.price }}</option>
+{% endfor %}
+</select>
+
+<label>Select Cafe</label>
+<select name="cafe" required>
+<option value="Anna Cafe">Anna Cafe</option>
+<option value="Amma Mess">Amma Mess</option>
+</select>
+
+<label>Payment Method</label>
+<select name="payment" required>
+<option value="GPay">GPay</option>
+<option value="PhonePe">PhonePe</option>
+<option value="Paytm">Paytm</option>
+<option value="Cash">Cash</option>
+</select>
+
+<button type="submit">Confirm Booking</button>
 </form>
-<br><a href="/">Back to Dashboard</a>
-</body></html>
+
+<a href="/">Back to Home</a>
+</div>
+</body>
+</html>
