@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head><title>Smart Tiffin</title>
+<style>
+body{font-family:Arial; background:#FFF3E0; margin:0; padding:0;}
+.header{background:#E65100; color:white; padding:25px; text-align:center;}
+.cards{display:flex; justify-content:center; flex-wrap:wrap; gap:15px; padding:20px;}
+.card{background:white; padding:20px; border-radius:15px; width:180px; text-align:center; box-shadow:0 4px 10px #ddd;}
+.card h2{margin:0; color:#E65100;}
+.section{background:white; margin:20px; padding:20px; border-radius:15px;}
+table{width:100%; border-collapse:collapse;}
+th{background:#E65100; color:white; padding:10px;}
+td{padding:10px; border-bottom:1px solid #eee; text-align:center;}
+.badge{padding:5px 10px; border-radius:20px; color:white; font-size:12px;}
+.used{background:green;} .pending{background:orange;}
+.menu-grid{display:flex; flex-wrap:wrap; gap:12px; justify-content:center;}
+.menu-card{background:#FFF8E1; border:1px solid #FFCC80; border-radius:12px; padding:15px; width:200px; text-align:center;}
+.price{color:#E65100; font-weight:bold; font-size:18px;}
+button{background:#E65100; color:white; border:none; padding:8px 15px; border-radius:20px; cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="header"><h1 style="margin:0; font-size:36px; letter-spacing:2px;">🍱 SMART TIFFIN</h1><p style="font-size:16px;">Order From Anywhere, Pick Up In Minutes | No Queue, No Waiting</p></div>
+<div class="cards">
+<div class="card"><h2>{{ total_tokens }}</h2><p>Total Tokens Today</p></div>
+<div class="card"><h2>Rs. {{ total_sales }}</h2><p>Today's Sales</p></div>
+<div class="card"><h2>Rs. {{ pending_fees }}</h2><p>Pending Fees</p></div>
+<div class="card"><h2>{{ used }} / {{ total_tokens }}</h2><p>Orders Served</p></div>
+<div class="card"><h2>24</h2><p>Total Menu Items</p></div>
+</div>
+<div class="section"><h2>🍽️ Today's Menu - 24 Items</h2>
+<div class="menu-grid">
+{% for m in menu %}
+<div class="menu-card"><p style="font-size:12px; color:grey;">{{ m.cat }} | {{ m.veg }}</p><b>{{ m.item }}</b><br><p class="price">Rs. {{ m.price }}</p><a href="/book"><button>Book Token 🎫</button></a></div>
+{% endfor %}
+</div></div>
+<div class="section"><h2>🎫 Live Token Tracking</h2>
+<table><tr><th>Token</th><th>Name</th><th>Item</th><th>Cafe</th><th>Pickup Time</th><th>Status</th></tr>
+{% for t in tokens %}
+<tr><td><b>{{ t.token }}</b></td><td>{{ t.name }}</td><td>{{ t.item }}</td><td>{{ t.cafe }}</td><td>{{ t.time }}</td><td><span class="badge {{ 'used' if t.status=='Used' else 'pending' }}">{{ t.status }}</span></td></tr>
+{% endfor %}
+</table></div>
+<div class="section"><h2>💰 Monthly Subscription & Fees</h2>
+<table><tr><th>Name</th><th>Month</th><th>Amount</th><th>Status</th></tr>
+{% for f in fees %}
+<tr><td>{{ f.name }}</td><td>{{ f.month }}</td><td>Rs. {{ f.amount }}</td><td>{{ f.status }}</td></tr>
+{% endfor %}
+</table><p style="text-align:center; color:grey;">Made by Revathi Murali | HTML + Python Flask</p></div>
+</body></html>
