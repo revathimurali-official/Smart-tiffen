@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request
+
 app = Flask(__name__)
 
 menu = [
@@ -49,10 +50,22 @@ fees = [
 @app.route("/")
 def home():
     total_tokens = len(tokens)
-    used = len([t for t in tokens if t["status"]=="Used"])
-    pending_fees = sum(f["amount"] for f in fees if f["status"]=="Pending")
+    used = len([t for t in tokens if t["status"] == "Used"])
+    pending_fees = sum(f["amount"] for f in fees if f["status"] == "Pending")
     price_map = {m["item"]: m["price"] for m in menu}
-    total_sales = sum(price_map.get(t["item"],0) for t in tokens)
+    total_sales = sum(price_map.get(t["item"], 0) for t in tokens)
     return render_template("index.html", menu=menu, tokens=tokens, fees=fees, total_tokens=total_tokens, used=used, pending_fees=pending_fees, total_sales=total_sales)
 
 @app.route("/book", methods=["GET", "POST"])
+def book():
+    if request.method == "POST":
+        name = request.form.get("name")
+        item = request.form.get("item")
+        cafe = request.form.get("cafe")
+        new_token = "T" + str(100 + len(tokens) + 1)
+        tokens.append({"token": new_token, "name": name, "item": item, "cafe": cafe, "time": "Now", "status": "Pending"})
+        return render_template("book.html", menu=menu, success=True, token=new_token, name=name, item=item)
+    return render_template("book.html", menu=menu)
+
+if __name__ == "__main__":
+    app.run(debug=True)
